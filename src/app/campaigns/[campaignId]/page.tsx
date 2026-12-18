@@ -36,6 +36,7 @@ export default function CampaignWorkspacePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [launchDialogOpen, setLaunchDialogOpen] = useState(false);
 
   const load = useCallback(async () => {
     const meResponse = await fetch("/api/auth/me");
@@ -142,9 +143,13 @@ export default function CampaignWorkspacePage() {
     await runAction("A fresh asset version has been generated. Reapproval is required.", async () => { await request(`/api/assets/${selectedAsset.id}/regenerate`); });
   }
 
-  async function launchCampaign() {
-    if (!window.confirm("Confirm simulated launch? The currently approved asset versions will be recorded as live.")) return;
+  async function confirmLaunch() {
     await runAction("Campaign launched successfully (simulated).", async () => { await request(`/api/campaigns/${campaignId}/launch`); setTab("LAUNCH"); });
+    setLaunchDialogOpen(false);
+  }
+
+  function launchCampaign() {
+    setLaunchDialogOpen(true);
   }
 
   async function loadAudit() {
@@ -291,6 +296,17 @@ export default function CampaignWorkspacePage() {
     {tab === "AUDIT" && <section className="card card-pad"><div className="card-head"><div><h2>Campaign activity</h2><div className="small muted" style={{ marginTop: 5 }}>A timestamped record of decisions and changes made to this campaign.</div></div><button className="btn btn-outline btn-sm" onClick={loadAudit}><RefreshCw size={13}/> Refresh</button></div>{audit.length === 0 ? <div className="empty-state muted small">No audit events recorded yet.</div> : audit.map((entry) => <div className="audit-item" key={entry.id}><div className="audit-dot"><HistoryIcon action={entry.action}/></div><div><div className="audit-title">{entry.action.replaceAll("_", " ").toLowerCase().replace(/^./, (s) => s.toUpperCase())}</div><div className="audit-meta">{entry.user.name} · {entry.user.email} · {new Date(entry.createdAt).toLocaleString()}</div><div className="tiny muted" style={{ marginTop: 5 }}>{entry.entityType}{entry.entityId ? ` · ${entry.entityId}` : ""} · {JSON.stringify(entry.details)}</div></div></div>)}</section>}
 
     <p className="tiny muted" style={{ marginTop: 18 }}>EDMO 360 Campaign Studio · Fictional Connected University data · All launch actions are simulated.</p>
+    {launchDialogOpen && <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setLaunchDialogOpen(false); }}>
+      <section className="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="launch-dialog-title">
+        <div className="confirm-dialog-icon"><Rocket size={24}/></div>
+        <h2 id="launch-dialog-title">Confirm simulated launch</h2>
+        <p>The currently approved asset versions will be recorded as live. This prototype does not publish to external advertising platforms.</p>
+        <div className="confirm-dialog-actions">
+          <button className="btn btn-outline" type="button" disabled={busy} onClick={() => setLaunchDialogOpen(false)}>Cancel</button>
+          <button className="btn btn-primary" type="button" disabled={busy} onClick={confirmLaunch}>{busy ? "Launching…" : "Confirm launch"}</button>
+        </div>
+      </section>
+    </div>}
   </div></Shell>;
 }
 

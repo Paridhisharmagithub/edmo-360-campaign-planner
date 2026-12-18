@@ -231,6 +231,50 @@ tr:last-child td { border-bottom: 0; }
 .access-denied { max-width: 540px; margin: 10vh auto; padding: 42px; text-align: center; }
 .toast { position: fixed; z-index: 50; right: 24px; bottom: 24px; background: var(--forest-deep); color: #fffef8; padding: 13px 17px; border-radius: 11px; font-size: 10px; box-shadow: var(--shadow-md); }
 
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 42, 35, .48);
+  backdrop-filter: blur(5px);
+}
+.confirm-dialog {
+  width: min(460px, 100%);
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(16, 42, 35, .24);
+  text-align: center;
+}
+.confirm-dialog-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 16px;
+  background: var(--leaf-wash);
+  color: #557b43;
+}
+.confirm-dialog h2 { font-size: 22px; }
+.confirm-dialog p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.confirm-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.confirm-dialog-actions .btn { min-width: 118px; }
+
 /* Distinctive workspace accents */
 .metric:first-child { background: linear-gradient(145deg, #fffefa, #f8faef); }
 .card-head .eyebrow { margin-bottom: 5px; }
