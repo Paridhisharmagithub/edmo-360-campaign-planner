@@ -97,10 +97,12 @@ See [`docs/ui-design.md`](docs/ui-design.md) for design tokens and screen intent
 
 ```bash
 npm install
-cp .env.example .env
+npm exec -- sh -c "cp .env.example .env" # macOS/Linux
 npm run db:setup
 npm run dev
 ```
+
+On Windows PowerShell, replace the copy command with `Copy-Item .env.example .env`. This setup is five commands or fewer when the copy command is counted separately.
 
 Before `db:setup`, edit `.env` and set `DATABASE_URL` and a long random `AUTH_SECRET`. Node 20.18 is not sufficient for Prisma 7: use Node 20.19+ or Node 22.12+. If your hosted PostgreSQL role cannot create Prisma’s temporary shadow database during `migrate dev`, create a separate database and set `SHADOW_DATABASE_URL`; never point it at the same database as `DATABASE_URL`. The `db:setup` script generates the Prisma client, applies both migrations and seeds the fictional demo accounts/campaign. Open `http://localhost:3000`.
 
@@ -231,7 +233,7 @@ Run the automated suite with:
 npm test
 ```
 
-The repository includes 31 deterministic unit tests across role policy, copy validation, budget rules, launch invariants and offline generation. Channel-mix edits are submitted as one batch API request so all recommendation changes and plan invalidation commit together or not at all. The suite exercises:
+The repository includes 31 deterministic Vitest cases across role policy, copy validation, budget rules, launch invariants and offline generation. Channel-mix edits are submitted as one batch API request so all recommendation changes and plan invalidation commit together or not at all. The suite exercises:
 
 - Google headline and description character boundaries.
 - Prohibited admission/outcome claim detection.
@@ -252,20 +254,68 @@ The repository includes 31 deterministic unit tests across role policy, copy val
 
 Keep a separate development database and production database. Do not commit real keys, passwords or student data.
 
-## Assignment fit and known gaps
+## Assignment approach and coverage
 
-This repository covers the core end-to-end assignment: durable briefs and campaign state, 4–6 channel recommendations, editable budgets and forecasts, generated/edited assets, server-side role and approval gates, policy checks, simulated launch and append-only audit records. The main offline provider and optional LLM adapter are isolated behind one generation interface.
+The implementation follows the assignment's required sequence: create a brief, generate 4–6 explainable recommendations, compare the selected-channel forecast with the registration goal, approve a plan, generate and edit assets, run server-side checks and approvals, confirm launch and inspect the audit trail.
 
-The optional chat/stretch workflow is not implemented. External platform publishing is simulated rather than integrated, and the compliance matcher is intentionally deterministic rather than legal advice. A deployed URL is environment-specific and should be added to the repository description/releases only after the production database and environment variables have been verified.
+| Assignment area | Repository assessment |
+|---|---|
+| Brief form: event type, program, title, date/time, audience, goal and paid budget | Implemented |
+| 4–6 channel recommendations with audience and rationale | Implemented, including Meta, LinkedIn, Google Search, retargeting, organic social and email |
+| Editable budgets and CPR-based registration estimates | Implemented; estimates are planning assumptions rather than live advertising forecasts |
+| Channel selection and plan approval | Implemented behind API and workflow checks |
+| Channel ad copy, landing page and registration form | Implemented as generated, editable and regeneratable asset versions |
+| Google character limits, prohibited claims and email consent | Implemented in deterministic server-side policy validation |
+| Launch only after all asset approvals | Implemented in transactional launch validation |
+| Marketing full access; Admissions Advisor blocked | Implemented in UI routing and server role guards |
+| Approval, edit and launch audit | Implemented for important campaign operations |
+| PostgreSQL/file persistence | Implemented with PostgreSQL and Prisma |
+| Template and optional LLM text providers behind one interface | Implemented with template and optional Groq adapters |
+| Meaningful tests | At least the assignment minimum: 31 Vitest cases are present in this repository |
+| Natural-language chat | Optional stretch; not implemented |
+
+This is a source-grounded assessment, not a claim that every deployed environment has been independently exercised.
+
+## Backend review and reliability approach
+
+- Recommendation generation uses bulk recommendation inserts (`createMany`) rather than an N-write loop in the relevant generation paths.
+- Recommendation updates and plan approval apply budget/selection validation; plan approval is not UI-only.
+- Plan changes use plan-version checks and deactivate assets created from an older plan.
+- Launch validation checks the campaign state, required asset set, current asset versions and approvals.
+- Edits and regeneration create immutable asset versions; approval is tied to an exact version.
+- Campaign operations write audit records in the database.
+- A `Recommendation` unique constraint for `(campaignId, channel)` is declared in `prisma/schema.prisma`. Before applying to production, reconcile the checked-in migration SQL with that Prisma schema: the checked-in initial migration SQL in this repository does not contain that recommendation index. This can otherwise create schema/migration drift.
+
+## Remaining loopholes and intended next improvements
+
+1. **Compliance is pattern-based.** It catches known prohibited phrases and limits, but cannot semantically understand every misleading promise. It should not be described as legal/compliance certification.
+2. **Forecasting uses configured assumptions.** CPR and fit values are not trained on institution history or live advertising performance.
+3. **Launch is simulated.** The repository records what would go live; it does not publish to external advertising platforms.
+4. **Test depth should expand.** The unit suite covers rules and providers, but database-backed API/integration tests and a Playwright end-to-end walkthrough should be added for production-grade confidence.
+5. **The optional chat workflow is absent.** Required workflow scope was prioritized.
+6. **Deployment verification remains environment-specific.** The PostgreSQL-backed workflow, both roles and the deployed URL must be verified separately.
+
+The pasted external review example saying 35 test cases does not match this checked-in repository, which currently contains 31 Vitest cases. A 35-test claim should only be used after the additional tests are actually added and executed.
+
+## Verification status
+
+| Check | Status |
+|---|---|
+| Local Vitest suite | Passed: 31 cases |
+| TypeScript check | Passed |
+| Production Next.js build | Passed locally after stopping the dev server that locked the Prisma engine |
+| Live PostgreSQL integration | Not verified from this README-only environment |
+| Deployed URL / Vercel walkthrough | Not claimed until production database and environment variables are configured |
+| Admissions Advisor API and UI walkthrough | Source-guarded; requires deployed or local database verification |
 
 Before submission, verify in the deployed environment:
 
-- all 31 automated tests pass;
-- the complete Marketing walkthrough succeeds from brief through launch;
-- an Admissions Advisor receives a 403 for protected APIs and cannot navigate to the planner;
-- PostgreSQL persists campaigns and audit records across reloads and deploy restarts;
-- no secrets are present in the repository or client bundles; and
-- the deployed URL is included with the GitHub submission.
+- the complete Marketing brief-to-launch walkthrough;
+- Admissions Advisor UI/API denial;
+- PostgreSQL persistence across reloads and deploy restarts;
+- environment variables and secret handling;
+- no `.env` or real credentials in Git/client bundles; and
+- the deployed URL in the GitHub repository submission.
 
 ## AI coding tools used
 
