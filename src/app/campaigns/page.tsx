@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, CalendarDays, Filter, Plus, Search, SlidersHorizontal } from "lucide-react";
 import { Shell } from "@/components/shell";
+import { formatDate, formatMoney, formatNumber } from "@/lib/format";
 
 type Campaign = {
   id: string;
@@ -20,7 +21,6 @@ type Campaign = {
 };
 type User = { id: string; name: string; email: string; role: string };
 
-const money = (cents: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
 const statusLabel: Record<string, string> = {
   DRAFT: "Brief draft", RECOMMENDATIONS_READY: "Plan in review", PLAN_APPROVED: "Plan approved",
   ASSETS_DRAFT: "Assets in review", READY_TO_LAUNCH: "Ready to launch", LAUNCHED: "Launched"
@@ -103,9 +103,9 @@ export default function CampaignsPage() {
           {filtered.map((campaign) => <tr key={campaign.id}>
             <td><Link href={`/campaigns/${campaign.id}`}><div className="table-title">{campaign.title}</div><div className="table-sub">{campaign.program}</div></Link></td>
             <td>{campaign.eventType}</td>
-            <td>{new Date(campaign.eventStartsAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: campaign.timezone })}</td>
-            <td>{campaign.registrationGoal.toLocaleString("en-US")}</td>
-            <td>{money(campaign.paidBudgetCents)}</td>
+            <td>{formatDate(campaign.eventStartsAt, campaign.timezone)}</td>
+            <td>{formatNumber(campaign.registrationGoal)}</td>
+            <td>{formatMoney(campaign.paidBudgetCents)}</td>
             <td>{campaign._count.assets}</td>
             <td><span className={`status ${statusClass[campaign.status] ?? "status-gray"}`}>{statusLabel[campaign.status] ?? campaign.status}</span></td>
             <td><Link href={`/campaigns/${campaign.id}`} className="btn-icon" aria-label={`Open ${campaign.title}`}><ArrowUpRight size={15}/></Link></td>

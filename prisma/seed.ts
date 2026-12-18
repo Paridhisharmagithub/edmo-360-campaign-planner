@@ -27,13 +27,13 @@ async function main() {
       email: "marketing@example.edu",
     },
     update: {
-      name: "Jordan Lee",
+      name: "Arjun Mehta",
       role: "MARKETING",
       passwordHash: marketingPassword,
     },
     create: {
       email: "marketing@example.edu",
-      name: "Jordan Lee",
+      name: "Arjun Mehta",
       role: "MARKETING",
       passwordHash: marketingPassword,
     },
@@ -44,13 +44,13 @@ async function main() {
       email: "advisor@example.edu",
     },
     update: {
-      name: "Taylor Morgan",
+      name: "Ananya Rao",
       role: "ADMISSIONS_ADVISOR",
       passwordHash: advisorPassword,
     },
     create: {
       email: "advisor@example.edu",
-      name: "Taylor Morgan",
+      name: "Ananya Rao",
       role: "ADMISSIONS_ADVISOR",
       passwordHash: advisorPassword,
     },
@@ -78,8 +78,8 @@ async function main() {
         title: "Online MBA Info Session",
         eventType: "Webinar",
         program: "Online MBA",
-        eventStartsAt: new Date("2027-01-14T23:00:00.000Z"),
-        timezone: "America/New_York",
+        eventStartsAt: new Date("2027-01-14T12:30:00.000Z"),
+        timezone: "Asia/Kolkata",
         targetAudience:
           "Working professionals exploring flexible graduate business education",
         registrationGoal: 300,

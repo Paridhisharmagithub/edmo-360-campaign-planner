@@ -69,6 +69,8 @@ The interface uses a **botanical editorial** visual system rather than a typical
 
 See [`docs/ui-design.md`](docs/ui-design.md) for design tokens and screen intent.
 
+For a natural Indian review experience, interface numbers and dates use `en-IN` formatting, demo identities use Indian names, and the brief workflow includes India Standard Time (IST) as the default timezone. The fictional university and campaign budget model remain USD-based.
+
 ## Tech stack
 
 | Layer | Technology | Why it is used |
