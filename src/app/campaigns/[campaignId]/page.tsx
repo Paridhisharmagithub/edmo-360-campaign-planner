@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Check, CheckCircle2, CircleAlert, FileText, Globe2, Mail, Megaphone, Pencil, RefreshCw, Rocket, ShieldCheck, Sparkles, Users, WandSparkles } from "lucide-react";
 import { Shell } from "@/components/shell";
@@ -29,6 +29,7 @@ export default function CampaignWorkspacePage() {
   const [tab, setTab] = useState<Tab>("PLAN");
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [selectedAssetId, setSelectedAssetId] = useState("");
+  const selectedAssetIdRef = useRef("");
   const [editingContent, setEditingContent] = useState<Record<string, unknown>>({});
   const [audit, setAudit] = useState<Audit[]>([]);
   const [busy, setBusy] = useState(false);
@@ -47,14 +48,15 @@ export default function CampaignWorkspacePage() {
     if (!response.ok) throw new Error(result.error ?? "Unable to load campaign.");
     setCampaign(result.data);
     setRecommendations(result.data.recommendations ?? []);
-    if (!selectedAssetId && result.data.assets?.length) {
+    if (!selectedAssetIdRef.current && result.data.assets?.length) {
+      selectedAssetIdRef.current = result.data.assets[0].id;
       setSelectedAssetId(result.data.assets[0].id);
       setEditingContent(result.data.assets[0].content ?? {});
-    } else if (selectedAssetId) {
-      const match = result.data.assets?.find((item: Asset) => item.id === selectedAssetId);
+    } else if (selectedAssetIdRef.current) {
+      const match = result.data.assets?.find((item: Asset) => item.id === selectedAssetIdRef.current);
       if (match) setEditingContent(match.content ?? {});
     }
-  }, [campaignId, router, selectedAssetId]);
+  }, [campaignId, router]);
 
   useEffect(() => {
     load().catch((err) => setError(err instanceof Error ? err.message : "Unable to load campaign.")).finally(() => setLoading(false));
@@ -179,6 +181,7 @@ export default function CampaignWorkspacePage() {
 
   function selectAsset(asset: Asset) {
     if (assetDirty && !window.confirm("Discard your unsaved edits to this asset?")) return;
+    selectedAssetIdRef.current = asset.id;
     setSelectedAssetId(asset.id);
     setEditingContent(asset.content ?? {});
   }
