@@ -233,7 +233,7 @@ Run the automated suite with:
 npm test
 ```
 
-The repository includes 31 deterministic Vitest cases across role policy, copy validation, budget rules, launch invariants and offline generation. Channel-mix edits are submitted as one batch API request so all recommendation changes and plan invalidation commit together or not at all. The suite exercises:
+The repository includes 38 deterministic Vitest cases across role policy, copy validation, budget rules, launch invariants, offline generation and API workflow gates. Channel-mix edits are submitted as one batch API request so all recommendation changes and plan invalidation commit together or not at all. The suite exercises:
 
 - Google headline and description character boundaries.
 - Prohibited admission/outcome claim detection.
@@ -241,6 +241,9 @@ The repository includes 31 deterministic Vitest cases across role policy, copy v
 - Selected-budget and channel-selection rules.
 - Launch approval, plan-version, asset-version and duplicate-launch gates.
 - Marketing vs Admissions Advisor permission policy.
+- Actual protected route-handler responses for Admissions Advisor recommendation, asset approval and launch requests.
+- Invalid asset approval, pending-asset launch blocking and fully approved launch API behavior.
+- Editing an approved asset and resetting it to pending.
 - Template provider channel coverage, paid-budget allocation, CPR arithmetic and required form consent.
 
 ## Deployment
@@ -271,7 +274,7 @@ The implementation follows the assignment's required sequence: create a brief, g
 | Approval, edit and launch audit | Implemented for important campaign operations |
 | PostgreSQL/file persistence | Implemented with PostgreSQL and Prisma |
 | Template and optional LLM text providers behind one interface | Implemented with template and optional Groq adapters |
-| Meaningful tests | At least the assignment minimum: 31 Vitest cases are present in this repository |
+| Meaningful tests | At least the assignment minimum: 38 Vitest cases are present in this repository |
 | Natural-language chat | Optional stretch; not implemented |
 
 This is a source-grounded assessment, not a claim that every deployed environment has been independently exercised.
@@ -291,17 +294,17 @@ This is a source-grounded assessment, not a claim that every deployed environmen
 1. **Compliance is pattern-based.** It catches known prohibited phrases and limits, but cannot semantically understand every misleading promise. It should not be described as legal/compliance certification.
 2. **Forecasting uses configured assumptions.** CPR and fit values are not trained on institution history or live advertising performance.
 3. **Launch is simulated.** The repository records what would go live; it does not publish to external advertising platforms.
-4. **Test depth should expand.** The unit suite covers rules and providers, but database-backed API/integration tests and a Playwright end-to-end walkthrough should be added for production-grade confidence.
+4. **Test depth should expand further.** Handler-level tests cover role and workflow gates with mocked Prisma boundaries, while database-backed API/integration tests and a Playwright end-to-end walkthrough should be added for production-grade confidence.
 5. **The optional chat workflow is absent.** Required workflow scope was prioritized.
 6. **Deployment verification remains environment-specific.** The PostgreSQL-backed workflow, both roles and the deployed URL must be verified separately.
 
-The pasted external review example saying 35 test cases does not match this checked-in repository, which currently contains 31 Vitest cases. A 35-test claim should only be used after the additional tests are actually added and executed.
+The repository now contains 38 Vitest cases, including handler-level API workflow tests. Database-backed API tests would provide a stronger check of Prisma transactions and schema constraints than mocks alone.
 
 ## Verification status
 
 | Check | Status |
 |---|---|
-| Local Vitest suite | Passed: 31 cases |
+| Local Vitest suite | Passed: 38 cases |
 | TypeScript check | Passed |
 | Production Next.js build | Passed locally after stopping the dev server that locked the Prisma engine |
 | Live PostgreSQL integration | Not verified from this README-only environment |
