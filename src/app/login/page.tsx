@@ -42,7 +42,7 @@ export default function LoginPage() {
         <div style={{ marginTop: 86, maxWidth: 510, position: "relative", zIndex: 2 }}>
           <div className="eyebrow" style={{ color: "#c9e18d" }}>AI-ASSISTED ADMISSIONS MARKETING</div>
           <h1 style={{ color: "#fbfcf5", fontSize: "clamp(38px, 4vw, 54px)", letterSpacing: "-2.8px", lineHeight: 1.02, maxWidth: 500 }}>From first brief to launch-ready.</h1>
-          <p style={{ color: "#c2d0c5", fontSize: 13, lineHeight: 1.8, marginTop: 22, maxWidth: 455 }}>Plan smarter university campaigns, shape every creative asset and move through a clear approval process — all in one considered workspace.</p>
+          <p style={{ color: "#c2d0c5", fontSize: 13, lineHeight: 1.8, marginTop: 22, maxWidth: 455 }}>Plan smarter university campaigns, shape every creative asset and move through a clear approval process - all in one considered workspace.</p>
 
           <div style={{ marginTop: 34, padding: 18, border: "1px solid rgba(233,241,220,.18)", borderRadius: 16, background: "rgba(255,255,255,.055)", backdropFilter: "blur(8px)", maxWidth: 450 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 15 }}>
