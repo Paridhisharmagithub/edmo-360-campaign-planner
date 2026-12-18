@@ -252,6 +252,25 @@ The repository includes 31 deterministic unit tests across role policy, copy val
 
 Keep a separate development database and production database. Do not commit real keys, passwords or student data.
 
+## Assignment fit and known gaps
+
+This repository covers the core end-to-end assignment: durable briefs and campaign state, 4–6 channel recommendations, editable budgets and forecasts, generated/edited assets, server-side role and approval gates, policy checks, simulated launch and append-only audit records. The main offline provider and optional LLM adapter are isolated behind one generation interface.
+
+The optional chat/stretch workflow is not implemented. External platform publishing is simulated rather than integrated, and the compliance matcher is intentionally deterministic rather than legal advice. A deployed URL is environment-specific and should be added to the repository description/releases only after the production database and environment variables have been verified.
+
+Before submission, verify in the deployed environment:
+
+- all 31 automated tests pass;
+- the complete Marketing walkthrough succeeds from brief through launch;
+- an Admissions Advisor receives a 403 for protected APIs and cannot navigate to the planner;
+- PostgreSQL persists campaigns and audit records across reloads and deploy restarts;
+- no secrets are present in the repository or client bundles; and
+- the deployed URL is included with the GitHub submission.
+
+## AI coding tools used
+
+GitHub Copilot / an AI coding assistant was used to help inspect and refactor the Next.js codebase, review server-side gates, draft documentation and identify tests and README gaps. Business rules, database changes and final behavior are repository code that should be reviewed and validated: generated suggestions were not treated as proof of correctness. The application itself uses either the required deterministic template generator or an explicitly configured optional Groq provider behind the same interface; AI output never bypasses server-side policy, role or approval checks.
+
 ## Key technical decisions
 
 - **Modular monolith over microservices:** one deployable app is easier to reason about within a two-day assignment while retaining clear domain boundaries.

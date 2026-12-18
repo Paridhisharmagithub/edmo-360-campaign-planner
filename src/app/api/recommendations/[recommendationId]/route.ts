@@ -12,7 +12,7 @@ import { ApiError, errorResponse, ok } from "@/lib/api";
 export const runtime = "nodejs";
 
 type Context = {
-  params: Promise<{ campaignId: string }>;
+  params: Promise<{ recommendationId: string }>;
 };
 
 const SUPPORTED_CHANNELS = new Set([
@@ -128,7 +128,7 @@ export async function POST(
     // 1. Authenticate and authorize.
     const user = await requireMarketing();
 
-    const { campaignId } = await context.params;
+    const { recommendationId: campaignId } = await context.params;
 
     // 2. Load campaign.
     const campaign = await prisma.campaign.findUnique({

@@ -283,3 +283,47 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(125, 157, 81, .4
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Readable workspace defaults: keep dense layouts useful at normal browser zoom. */
+body { font-size: 16px; }
+.brand-sub, .nav-label { font-size: 11px; }
+.nav-link { font-size: 14px; }
+.user-name { font-size: 13px; }
+.user-email { font-size: 11px; }
+.avatar { font-size: 13px; }
+.topbar-title { font-size: 15px; }
+.eyebrow { font-size: 11px; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+.page-subtitle { font-size: 14px; }
+.small { font-size: 13px; }
+.tiny { font-size: 11px; }
+.btn { font-size: 13px; }
+.btn-sm { font-size: 12px; }
+.status { font-size: 11px; }
+.metric-top { font-size: 12px; }
+.metric-foot { font-size: 11px; }
+th { font-size: 10px; }
+td { font-size: 13px; }
+.table-sub { font-size: 11px; }
+.field label { font-size: 12px; }
+.input, .select, .textarea { font-size: 14px; }
+.field-help { font-size: 11px; }
+.step-number { font-size: 12px; }
+.step-title { font-size: 12px; }
+.step-caption { font-size: 10px; }
+.channel-name { font-size: 13px; }
+.channel-sub { font-size: 11px; }
+.channel-copy { font-size: 12px; }
+.money-input { font-size: 12px; }
+.summary-row { font-size: 12px; }
+.summary-value { font-size: 15px; }
+.insight-box { font-size: 11px; }
+.asset-item-name { font-size: 12px; }
+.asset-item-sub { font-size: 10px; }
+.validation-item { font-size: 11px; }
+.audit-title { font-size: 12px; }
+.audit-meta { font-size: 11px; }
+.alert { font-size: 12px; }
+.demo-credential { font-size: 11px; }
+.toast { font-size: 12px; }

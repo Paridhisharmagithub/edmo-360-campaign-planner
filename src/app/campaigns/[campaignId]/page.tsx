@@ -9,7 +9,7 @@ type User = { id: string; name: string; email: string; role: string };
 type Recommendation = { id: string; channel: string; audience: string; rationale: string; fitScore: number; budgetCents: number; costPerRegistrationCents: number; estimatedRegistrations: number; selected: boolean };
 type Asset = { id: string; type: string; channel: string | null; title: string; content: Record<string, unknown>; status: string; version: number; versions?: Array<{ id: string; version: number; changeType: string; createdAt: string; changedBy: { name: string; email: string } }>; validationErrors: Array<{ code: string; message: string; field?: string }> ; approvedAt?: string | null };
 type Campaign = { id: string; title: string; eventType: string; program: string; eventStartsAt: string; timezone: string; targetAudience: string; registrationGoal: number; paidBudgetCents: number; status: string; planApprovedAt?: string | null; recommendations: Recommendation[]; assets: Asset[]; launch?: { id: string; launchedAt: string; liveManifest: Array<{ assetId: string; title: string; type: string; channel: string | null; version: number }> } | null };
-type Audit = { id: string; action: string; entityType: string; details: Record<string, unknown>; createdAt: string; user: { name: string; email: string; role: string } };
+type Audit = { id: string; action: string; entityType: string; entityId?: string | null; details: Record<string, unknown>; createdAt: string; user: { name: string; email: string; role: string } };
 type Tab = "BRIEF" | "PLAN" | "ASSETS" | "LAUNCH" | "AUDIT";
 
 const money = (cents: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(cents / 100);
