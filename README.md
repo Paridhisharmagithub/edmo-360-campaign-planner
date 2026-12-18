@@ -264,9 +264,6 @@ Keep a separate development database and production database. Do not commit real
 - **Integer money storage:** avoids floating-point rounding in budget allocation.
 - **Simulated launch:** external advertising accounts are outside the assignment scope.
 
-## AI coding tools disclosure
-
-AI assistance was used to help plan the architecture, implement and review parts of the application, refine UI styling, draft tests and prepare documentation. The developer should inspect, run and understand the code before submission. No secrets or real student data are included in the repository.
 
 ## What I would build next
 
